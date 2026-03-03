@@ -1,26 +1,210 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN TOKENS — Neumorphism + Gradient
+   ============================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base — Neumorphism Foundation */
+  --bg-base: #E4EAF0;
+  --bg-surface: #EDF1F7;
+  --bg-sunken: #D8DEE6;
+  --shadow-dark: #BDC3CA;
+  --shadow-light: #FFFFFF;
+
+  /* Primary Gradient — Indigo → Violet */
+  --primary-from: #6366F1;
+  --primary-to: #8B5CF6;
+  --primary-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --primary-hover-from: #4F46E5;
+  --primary-hover-to: #7C3AED;
+
+  /* Secondary — Cyan → Blue */
+  --secondary-from: #06B6D4;
+  --secondary-to: #3B82F6;
+  --secondary-gradient: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+
+  /* Success — Emerald (Income / Positif) */
+  --success-from: #10B981;
+  --success-to: #059669;
+  --success-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --success-soft: #D1FAE5;
+  --success-text: #065F46;
+
+  /* Danger — Rose (Expense / Negatif) */
+  --danger-from: #F43F5E;
+  --danger-to: #E11D48;
+  --danger-gradient: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+  --danger-soft: #FFE4E6;
+  --danger-text: #9F1239;
+
+  /* Warning — Amber (Bills / Pending) */
+  --warning-from: #F59E0B;
+  --warning-to: #D97706;
+  --warning-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --warning-soft: #FEF3C7;
+  --warning-text: #92400E;
+
+  /* Info — Sky (Transfer / Investasi) */
+  --info-from: #0EA5E9;
+  --info-to: #0284C7;
+  --info-gradient: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  --info-soft: #E0F2FE;
+  --info-text: #075985;
+
+  /* Text */
+  --text-primary: #2D3748;
+  --text-secondary: #718096;
+  --text-muted: #A0AEC0;
+  --text-disabled: #CBD5E0;
+
+  /* Shadows — Neumorphism */
+  --shadow-raised: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+  --shadow-raised-hover: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+  --shadow-pressed: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+  --shadow-sunken: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+  --shadow-flat: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+  --shadow-floating: 14px 14px 28px var(--shadow-dark), -6px -6px 16px var(--shadow-light);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
+/* ============================================
+   TAILWIND THEME EXTENSION
+   ============================================ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary-from: var(--primary-from);
+  --color-primary-to: var(--primary-to);
+  --color-success-from: var(--success-from);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-danger-from: var(--danger-from);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-warning-from: var(--warning-from);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-info-from: var(--info-from);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   BASE STYLES
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   NEUMORPHISM UTILITY CLASSES
+   ============================================ */
+.neu-raised {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-raised);
+  border-radius: var(--radius-lg);
+}
+
+.neu-raised-hover {
+  transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+}
+
+.neu-raised-hover:hover {
+  box-shadow: var(--shadow-raised-hover);
+  transform: translateY(-1px);
+}
+
+.neu-pressed {
+  box-shadow: var(--shadow-pressed) !important;
+  transform: scale(0.98);
+}
+
+.neu-sunken {
+  background: var(--bg-base);
+  box-shadow: var(--shadow-sunken);
+  border-radius: var(--radius-md);
+}
+
+.neu-flat {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-flat);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   GRADIENT UTILITIES
+   ============================================ */
+.gradient-primary { background: var(--primary-gradient); }
+.gradient-secondary { background: var(--secondary-gradient); }
+.gradient-success { background: var(--success-gradient); }
+.gradient-danger { background: var(--danger-gradient); }
+.gradient-warning { background: var(--warning-gradient); }
+.gradient-info { background: var(--info-gradient); }
+
+.gradient-text-primary {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   SCROLLBAR CUSTOM
+   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-sunken); border-radius: 99px; }
+::-webkit-scrollbar-thumb { background: var(--shadow-dark); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #A0AEC0; }
+
+/* ============================================
+   NUMBER / MONO
+   ============================================ */
+.font-mono-finance {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   FOCUS RING
+   ============================================ */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary-from);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   TRANSITIONS GLOBAL
+   ============================================ */
+.transition-neu {
+  transition: box-shadow 200ms ease-out, transform 200ms ease-out, background-color 150ms ease;
 }
